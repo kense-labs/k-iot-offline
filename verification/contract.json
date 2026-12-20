@@ -1,0 +1,8 @@
+{
+  "scope": "断网离线遥测事件队列补发刷新器，按 last_acked_seq 自动去重跳过已确认重放事件并累加新增事件入账，绝不重复入账。",
+  "domain": "已确认序号与重放/新事件组合共 16 组离线队列补发验证。",
+  "mutant": [
+    "        if seq > q.last_acked_seq {",
+    "        if seq >= q.last_acked_seq {"
+  ]
+}
