@@ -13,5 +13,10 @@ fn main() {
     let bad = iot_offline::flush_events(q, bad_s[..], v[..], 1);
     assert(!bad.ok && bad.rc == 2);
     assert(iot_offline::offline_diagnostic(bad.rc) == "invalid_event_sequence");
+
+    let b1 = iot_offline::flush_events(q, s[..], v[..], 0);
+    assert(!b1.ok && b1.rc == 1);
+    assert(iot_offline::offline_diagnostic(0) == "ok");
+    assert(iot_offline::offline_diagnostic(1) == "empty_event_batch");
     print("E2E OK");
 }
