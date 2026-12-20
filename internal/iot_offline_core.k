@@ -1,4 +1,4 @@
-namespace core;
+namespace iot_offline_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace iot_offline;
 
 import std;
-import .internal.core;
+import .internal.iot_offline_core;
 
 struct OfflineQueue {
     last_acked_seq:  i64 = 0,
@@ -37,7 +37,7 @@ fn flush_events(q: OfflineQueue&, seqs: const i64[:], vals: const i64[:], n: i64
         if seq > q.last_acked_seq {
             q.total_accounted += vals[i];
             acc += 1;
-            high = core::max_i64(high, seq);
+            high = iot_offline_core::max_i64(high, seq);
             q.last_acked_seq = high;
         } else {
             dups += 1;
