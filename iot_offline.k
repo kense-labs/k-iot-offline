@@ -16,13 +16,13 @@ struct FlushReport {
     new_acked_seq:     i64  = 0,
 }
 
-fn offline_diagnostic(rc: i64) -> const u8[:] {
+inline fn offline_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty_event_batch"; }
     return "invalid_event_sequence";
 }
 
-fn flush_events(q: OfflineQueue&, seqs: const i64[:], vals: const i64[:], n: i64) -> FlushReport {
+inline fn flush_events(q: OfflineQueue&, seqs: const i64[:], vals: const i64[:], n: i64) -> FlushReport {
     if n <= 0 || n > 16 || n > seqs.len || n > vals.len {
         return FlushReport { ok: false, rc: 1, .. };
     }
